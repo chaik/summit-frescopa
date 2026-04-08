@@ -57,7 +57,7 @@
   color: #4a3f35;
 }
 
-.banner .banner-cta {
+.banner .banner-content a.button {
   display: inline-block;
   align-self: flex-start;
   padding: 0.5rem 1.5rem;
@@ -73,7 +73,7 @@
   cursor: pointer;
 }
 
-.banner .banner-cta:hover {
+.banner .banner-content a.button:hover {
   background-color: #a84324;
   border-color: #a84324;
   text-decoration: none;
