@@ -164,8 +164,19 @@ export default async function decorate(block) {
   toggleMenu(nav, navSections, isDesktop.matches);
   isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
 
+  // Add promo strip above nav
+  const promoStrip = document.createElement('div');
+  promoStrip.className = 'nav-promo-strip';
+  promoStrip.innerHTML = `
+    <div class="nav-promo-strip-content">
+      <span>Free shipping from $35 &amp; Free coffee samples with code frescopa.</span>
+      <a href="/us/en/coffee">Shop now</a>
+    </div>
+  `;
+
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
-  block.append(navWrapper);
+  block.prepend(navWrapper);
+  block.prepend(promoStrip);
 }

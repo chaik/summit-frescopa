@@ -2,26 +2,111 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 24px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
   background-color: var(--background-color);
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgb(0 0 0 / 10%);
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  flex: 1 1 calc(50% - 12px);
+  max-width: calc(50% - 12px);
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  padding: 0 40px;
+}
+
+.cards .cards-card-body h3 {
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  line-height: 36px;
+  margin-top: 30px;
+  margin-bottom: 1.1875rem;
+}
+
+.cards .cards-card-body h3 a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.cards .cards-card-body p {
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 1em;
+  font-weight: 300;
+  line-height: 1.75em;
+}
+
+.cards .cards-card-body .button-wrapper {
+  padding: 20px 0 40px;
+}
+
+.cards .cards-card-body a.button {
+  background-color: var(--brand-teal);
+  border-color: var(--brand-teal);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px;
+}
+
+.cards .cards-card-body a.button:hover {
+  background-color: var(--link-color);
+  border-color: var(--link-color);
+}
+
+/* Orange button variant for first card */
+.cards > ul > li:first-child .cards-card-body a.button {
+  background-color: #dc6e52;
+  border-color: #dc6e52;
+}
+
+.cards > ul > li:first-child .cards-card-body a.button:hover {
+  background-color: var(--link-color);
+  border-color: var(--link-color);
 }
 
 .cards .cards-card-image {
   line-height: 0;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 360px;
 }
 
 .cards > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 360px;
   object-fit: cover;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@media (width <= 768px) {
+  .cards > ul {
+    flex-direction: column;
+  }
+
+  .cards > ul > li {
+    max-width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .cards .cards-card-body {
+    padding: 0;
+    margin: 60px 60px 20px;
+  }
+
+  .cards .cards-card-body h3 {
+    margin-top: 0;
+  }
 }

@@ -1,0 +1,449 @@
+/* Location Finder block */
+.location-finder-container .location-finder-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.location-finder {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  min-height: 220px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+.location-finder .location-finder-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background-color: var(--brand-orange);
+  color: #fff;
+}
+
+.location-finder .location-finder-title {
+  margin: 0 0 1rem;
+  font-family: var(--heading-font-family);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.location-finder .location-finder-label {
+  margin: 0 0 0.625rem;
+  font-family: var(--body-font-family);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.location-finder .location-finder-search {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  max-width: 280px;
+  border-radius: 100px;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 50%);
+  background: rgb(255 255 255 / 15%);
+}
+
+.location-finder .location-finder-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--body-font-family);
+  font-size: 0.8125rem;
+  color: #fff;
+  outline: 0;
+}
+
+.location-finder .location-finder-input::placeholder {
+  color: rgb(255 255 255 / 70%);
+}
+
+.location-finder .location-finder-button {
+  flex-shrink: 0;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  background-color: var(--brand-brown);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.location-finder .location-finder-button:hover {
+  background-color: #2a1e14;
+}
+
+.location-finder .location-finder-map {
+  flex: 1;
+  min-height: 180px;
+  background-color: #e8e0d4;
+  background-image:
+    linear-gradient(135deg, rgb(0 0 0 / 3%) 25%, transparent 25%),
+    linear-gradient(225deg, rgb(0 0 0 / 3%) 25%, transparent 25%),
+    linear-gradient(45deg, rgb(0 0 0 / 3%) 25%, transparent 25%),
+    linear-gradient(315deg, rgb(0 0 0 / 3%) 25%, transparent 25%);
+  background-size: 20px 20px;
+}
+
+.location-finder .location-finder-map-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 180px;
+  color: #8a7a68;
+  gap: 0.5rem;
+}
+
+.location-finder .location-finder-map-placeholder svg {
+  opacity: 0.4;
+}
+
+.location-finder .location-finder-map-placeholder span {
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+/* Modal overlay */
+.location-finder .location-finder-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(3px);
+  padding: 1rem;
+}
+
+.location-finder .location-finder-overlay[hidden] {
+  display: none;
+}
+
+.location-finder .location-finder-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 40px rgb(0 0 0 / 25%);
+  animation: lf-slide-up 0.3s ease;
+}
+
+@keyframes lf-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.location-finder .location-finder-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-finder .location-finder-modal-close:hover {
+  background: #f0f0f0;
+}
+
+.location-finder .location-finder-modal-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--heading-font-family);
+  font-size: 1.375rem;
+  color: var(--brand-brown);
+}
+
+.location-finder .location-finder-modal-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.8125rem;
+  color: #888;
+}
+
+/* Location cards */
+.location-finder .location-finder-card {
+  border: 1px solid #e5e0da;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.location-finder .location-finder-card:hover {
+  border-color: var(--brand-orange);
+}
+
+.location-finder .location-finder-card-selected {
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 1px var(--brand-orange);
+  background: #fdf8f5;
+}
+
+.location-finder .location-finder-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.location-finder .location-finder-card-name {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brand-brown);
+}
+
+.location-finder .location-finder-card-distance {
+  font-size: 0.75rem;
+  color: #999;
+  white-space: nowrap;
+}
+
+.location-finder .location-finder-card-address {
+  font-size: 0.8125rem;
+  color: #666;
+  margin: 0 0 0.75rem;
+}
+
+.location-finder .location-finder-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.location-finder .location-finder-time-option {
+  position: relative;
+}
+
+.location-finder .location-finder-time-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.location-finder .location-finder-time-label {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--body-font-family);
+}
+
+.location-finder .location-finder-time-label:hover {
+  border-color: var(--brand-orange);
+  color: var(--brand-orange);
+}
+
+.location-finder .location-finder-time-option input[type="radio"]:checked + .location-finder-time-label {
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #fff;
+}
+
+.location-finder .location-finder-time-option input[type="radio"]:focus-visible + .location-finder-time-label {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Modal actions */
+.location-finder .location-finder-modal-actions {
+  margin-top: 1.25rem;
+  text-align: right;
+}
+
+.location-finder .location-finder-confirm-btn {
+  padding: 0.625rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-orange);
+  border: 0;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.25s, opacity 0.25s;
+  font-family: var(--body-font-family);
+}
+
+.location-finder .location-finder-confirm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.location-finder .location-finder-confirm-btn:hover:not(:disabled) {
+  background: #a84324;
+}
+
+.location-finder .location-finder-no-results {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #888;
+  font-size: 0.875rem;
+}
+
+/* Confirmation overlay */
+.location-finder .location-finder-confirmation {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(3px);
+  padding: 1rem;
+}
+
+.location-finder .location-finder-confirmation[hidden] {
+  display: none;
+}
+
+.location-finder .location-finder-confirm-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 8px 40px rgb(0 0 0 / 25%);
+  animation: lf-slide-up 0.3s ease;
+}
+
+.location-finder .location-finder-confirm-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 1.5rem;
+}
+
+.location-finder .location-finder-confirm-title {
+  margin: 0 0 1rem;
+  font-family: var(--heading-font-family);
+  font-size: 1.375rem;
+  color: var(--brand-brown);
+}
+
+.location-finder .location-finder-confirm-details {
+  text-align: left;
+  background: #fdf8f5;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #4a3f35;
+}
+
+.location-finder .location-finder-confirm-details strong {
+  color: var(--brand-brown);
+}
+
+.location-finder .location-finder-done-btn {
+  padding: 0.625rem 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-orange);
+  border: 0;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.25s;
+  font-family: var(--body-font-family);
+}
+
+.location-finder .location-finder-done-btn:hover {
+  background: #a84324;
+}
+
+@media (width >= 768px) {
+  .location-finder {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .location-finder .location-finder-panel {
+    width: 38%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+  }
+
+  .location-finder .location-finder-title {
+    font-size: 1.75rem;
+  }
+
+  .location-finder .location-finder-map {
+    min-height: auto;
+  }
+}
+
+@media (width >= 1024px) {
+  .location-finder .location-finder-panel {
+    padding: 3rem 2.5rem;
+  }
+
+  .location-finder .location-finder-title {
+    font-size: 2rem;
+  }
+
+  .location-finder .location-finder-search {
+    max-width: 320px;
+  }
+}
+
+@media (width >= 1280px) {
+  .location-finder .location-finder-title {
+    font-size: 2.125rem;
+  }
+}

@@ -1,9 +1,26 @@
+/* promo strip */
+header .nav-promo-strip {
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  padding: 6px 24px;
+}
+
+header .nav-promo-strip-content {
+  max-width: 1248px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 /* header and nav layout */
 header .nav-wrapper {
   background-color: var(--background-color);
   width: 100%;
   z-index: 2;
-  position: fixed;
+  position: relative;
 }
 
 header nav {
@@ -55,7 +72,18 @@ header nav p {
 }
 
 header nav a:any-link {
-  color: currentcolor;
+  color: var(--link-color);
+  font-size: 15px;
+}
+
+header .nav-promo-strip a:any-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+header .nav-promo-strip a:hover {
+  text-decoration: underline;
 }
 
 /* hamburger */
@@ -174,7 +202,7 @@ header nav .nav-sections ul {
 }
 
 header nav .nav-sections ul > li {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 header nav .nav-sections ul > li > ul {

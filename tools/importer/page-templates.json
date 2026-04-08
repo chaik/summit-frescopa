@@ -1,0 +1,12 @@
+{
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://publish-p45403-e1547974.adobeaemcloud.com/us/en.html"
+      ],
+      "description": "Frescopa homepage with hero, product highlights, coffee tasting booking, and brand storytelling sections",
+      "blocks": []
+    }
+  ]
+}
