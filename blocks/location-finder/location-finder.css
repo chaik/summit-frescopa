@@ -1,8 +1,4 @@
 /* Location Finder block */
-.location-finder-container .location-finder-wrapper {
-  max-width: unset;
-  padding: 0;
-}
 
 .location-finder {
   display: flex;

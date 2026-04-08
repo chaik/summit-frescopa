@@ -2,20 +2,19 @@ export default function decorate(block) {
   const rows = [...block.children];
   if (rows.length === 0) return;
 
-  // Find the image and content
   let pictureEl = null;
   const contentEls = [];
 
   rows.forEach((row) => {
-    const pic = row.querySelector('picture');
-    if (pic && !pictureEl) {
-      pictureEl = pic;
-    } else {
-      // Collect all content divs
-      [...row.children].forEach((col) => {
+    const cols = [...row.children];
+    cols.forEach((col) => {
+      const pic = col.querySelector('picture');
+      if (pic && !pictureEl) {
+        pictureEl = pic;
+      } else {
         contentEls.push(...col.childNodes);
-      });
-    }
+      }
+    });
   });
 
   block.textContent = '';
