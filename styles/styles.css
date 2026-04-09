@@ -27,8 +27,10 @@
   --brand-teal-dark: #357086;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: baskerville, georgia, 'Times New Roman', times, serif;
+  --body-font-family: georgia, 'Times New Roman', times, serif;
+  --heading-font-family: baskerville, 'Helvetica Neue', helvetica, arial, sans-serif;
+  --ui-font-family: roboto, roboto-fallback, sans-serif;
+  --subheading-font-family: georgia, 'Times New Roman', times, serif;
 
   /* body sizes */
   --body-font-size-m: 16px;
@@ -180,7 +182,7 @@ button.button {
   border: 2px solid transparent;
   border-radius: 50px;
   padding: 0.5625em 1em 0.6875em;
-  font-family: var(--body-font-family);
+  font-family: var(--ui-font-family);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.25;

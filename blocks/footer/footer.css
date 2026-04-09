@@ -1,6 +1,7 @@
 footer {
   background-color: var(--brand-cream);
-  font-size: var(--body-font-size-xs);
+  font-family: var(--ui-font-family);
+  font-size: var(--body-font-size-s);
   margin-top: 80px;
 }
 

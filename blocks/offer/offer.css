@@ -11,7 +11,7 @@
   padding-top: 131px;
   padding-left: 131px;
   color: var(--brand-teal);
-  font: 700 24px / 32px var(--body-font-family);
+  font: 700 24px / 32px var(--ui-font-family);
   letter-spacing: 1.92px;
 }
 
@@ -22,7 +22,7 @@
 
 .offer .offer-pretitle {
   text-transform: uppercase;
-  font: 300 24px / 32px var(--body-font-family);
+  font: 300 24px / 32px var(--ui-font-family);
   padding-left: 34px;
   margin: 0;
   color: var(--brand-teal);
@@ -30,7 +30,7 @@
 
 .offer .offer-detail {
   text-transform: uppercase;
-  font: 700 24px / 32px var(--body-font-family);
+  font: 700 24px / 32px var(--ui-font-family);
   padding-left: 34px;
   margin: 0;
   color: var(--brand-teal);
@@ -59,7 +59,7 @@
   margin-top: 20px;
   margin-left: 34px;
   padding: 15px 20px;
-  font: 700 16px / 21px var(--body-font-family);
+  font: 700 16px / 21px var(--ui-font-family);
   text-decoration: none;
   letter-spacing: 0;
 }

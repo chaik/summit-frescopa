@@ -2,8 +2,9 @@
 header .nav-promo-strip {
   background-color: var(--brand-red);
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
   text-align: center;
+  text-transform: uppercase;
   padding: 6px 24px;
 }
 
